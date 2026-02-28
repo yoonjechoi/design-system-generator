@@ -3,8 +3,32 @@
   "compilerOptions": {},
   "files": [],
   "references": [
-    { "path": "./packages/lib/lib-example" },
-    { "path": "./packages/app/app-example" },
-    { "path": "./packages/lib/lib-oauth" }
+    {
+      "path": "./packages/lib/lib-example"
+    },
+    {
+      "path": "./packages/app/app-example"
+    },
+    {
+      "path": "./packages/lib/lib-oauth"
+    },
+    {
+      "path": "./packages/lib/lib-dsl-types"
+    },
+    {
+      "path": "./packages/lib/lib-vibe-token"
+    },
+    {
+      "path": "./packages/lib/lib-stress-test"
+    },
+    {
+      "path": "./packages/lib/lib-token-export"
+    },
+    {
+      "path": "./packages/lib/lib-dsl-db"
+    },
+    {
+      "path": "./packages/app/app-lab-api"
+    }
   ]
 }

@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Project {
+  id         String        @id @default(cuid())
+  name       String
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  tokenSets  TokenSet[]
+  testRuns   StressTestRun[]
+  exportJobs ExportJob[]
+}
+
+model TokenSet {
+  id              String          @id @default(cuid())
+  projectId       String
+  version         Int
+  mode            String
+  payload         Json
+  fallbackApplied Boolean         @default(false)
+  createdAt       DateTime        @default(now())
+  project         Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  testRuns        StressTestRun[]
+  exportJobs      ExportJob[]
+
+  @@index([projectId, version])
+}
+
+model StressTestRun {
+  id         String   @id @default(cuid())
+  projectId  String
+  tokenSetId String
+  mode       String
+  status     String
+  results    Json
+  createdAt  DateTime @default(now())
+  project    Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tokenSet   TokenSet @relation(fields: [tokenSetId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, tokenSetId])
+}
+
+model ExportJob {
+  id                String   @id @default(cuid())
+  projectId         String
+  tokenSetId        String
+  mode              String
+  tokenVersion      Int
+  validationPassed  Int
+  validationFailed  Int
+  artifactTailwind  String
+  artifactCss       String
+  artifactStyleDict String
+  createdAt         DateTime @default(now())
+  project           Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tokenSet          TokenSet @relation(fields: [tokenSetId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, tokenSetId, mode])
+}
